@@ -1,0 +1,144 @@
+# ===========================================================
+#  JobPilot settings - edit this file to change your search
+#  (Users are added inside the app: sidebar > 👥 Users)
+# ===========================================================
+
+# ---------- Job tracks ----------
+# Each user picks one or more tracks and the roles they want from them.
+tracks:
+  AI/ML:
+    cities: all            # all cities listed below
+    roles:
+      - AI Engineer
+      - AI ML Engineer
+      - Machine Learning Engineer
+      - Generative AI Engineer
+      - Data Scientist
+      - Python Developer
+
+  IT:
+    cities: all
+    roles:
+      - Software Engineer
+      - Software Developer
+      - Java Developer
+      - Full Stack Developer
+      - Frontend Developer
+      - Python Developer
+      - Software Testing QA
+      - Automation Test Engineer
+      - DevOps Engineer
+      - Cloud Engineer
+      - Data Analyst
+      - SQL Developer
+      - IT Support Engineer
+      - Network Engineer
+      - System Administrator
+      - Cyber Security Analyst
+      - Business Analyst IT
+
+  Non-IT:
+    cities: [Hyderabad, Bangalore]     # non-IT only in these two cities
+    min_salary_lpa: 4                  # only show jobs paying at least this (lakhs/year)
+    # titles with these words are hidden (Non-IT allows "manager" roles)
+    exclude_title_words: [senior, sr., head, director, vp, chief]
+    roles:
+      - Business Development Executive
+      - Sales Executive
+      - Relationship Manager
+      - Customer Support Executive
+      - HR Recruiter
+      - Operations Executive
+      - Accountant
+      - Digital Marketing Executive
+      - Inside Sales
+      - Banking Sales Officer
+
+# ---------- Cities, grouped by state ----------
+cities:
+  Telangana:
+    - Hyderabad
+  Karnataka:
+    - Bangalore
+    - Mysore
+  Tamil Nadu:
+    - Chennai
+    - Coimbatore
+    - Salem
+    - Madurai
+    - Trichy
+  Kerala:
+    - Kochi
+    - Trivandrum
+  Andhra Pradesh:
+    - Visakhapatnam
+    - Vijayawada
+  Maharashtra:
+    - Pune
+    - Mumbai
+  Delhi NCR:
+    - Noida
+    - Gurgaon
+
+# Main cities - searched EVERY day. Others rotate, a few per day.
+priority_cities:
+  - Hyderabad
+  - Bangalore
+  - Chennai
+  - Coimbatore
+  - Salem
+rotating_cities_per_day: 3
+
+# Max (role + city) searches per daily run. Searches rotate day by day, so
+# every combination is covered over a few days without getting blocked.
+max_searches_per_day: 45
+
+# Job portals (free, no API key): linkedin, indeed, naukri, google, glassdoor
+# (google often returns 0 results, so it is off by default)
+sites:
+  - linkedin
+  - naukri
+  - indeed
+
+# ---------- Speed ----------
+# fast_mode: get LinkedIn job lists first, then read descriptions in parallel afterwards
+fast_mode: true
+# How many searches run at the same time
+parallel_workers: 8
+# Max searches at the same time on ONE portal (higher = faster, but more chance of a block)
+per_site_parallel: 3
+
+# Only jobs posted within this many hours (24 = LinkedIn "Past 24 hours")
+hours_old: 24
+
+# ---------- LinkedIn-style filters (AI/ML + IT tracks) ----------
+experience_levels: [internship, entry_level]     # internship, entry_level, associate, mid_senior
+max_experience_years: 2
+exclude_title_words: [senior, sr., lead, principal, staff, manager, architect, head, director]
+job_types: [fulltime, internship]                # fulltime, internship, contract, parttime
+workplace_types: [onsite, hybrid]                # onsite, hybrid, remote
+distance_miles: 100
+
+# Topic tags (one-click filters in the Job Feed)
+topic_keywords:
+  AI/ML: [machine learning, ml engineer, ai engineer, artificial intelligence, deep learning]
+  Gen AI: [generative ai, genai, gen ai]
+  LLM: [llm, large language model, gpt, prompt engineering, fine-tuning]
+  Agentic AI: [agentic, ai agent, agents, langgraph, crewai, autogen]
+  MCP: [mcp, model context protocol]
+  RAG: [rag, retrieval augmented, vector database, embeddings]
+  Computer Vision: [computer vision, opencv, yolo, image processing]
+  Python: [python, django, flask, fastapi]
+  Java: [java, spring boot, hibernate]
+  Web: [react, angular, javascript, full stack, frontend, node.js]
+  Testing: [testing, qa, selenium, automation testing, manual testing]
+  Cloud/DevOps: [aws, azure, gcp, devops, docker, kubernetes, ci/cd]
+  Data: [data analyst, power bi, tableau, sql, excel, data science]
+  Support/Network: [it support, technical support, network, ccna, system administrator]
+  Sales/BD: [sales, business development, inside sales, relationship manager]
+  HR/Ops/Finance: [hr, recruiter, operations, accountant, finance, tally]
+
+results_per_search: 15
+digest_min_score: 50
+no_response_days: 21
+follow_up_days: 7
